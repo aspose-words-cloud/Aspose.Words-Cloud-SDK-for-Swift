@@ -29,7 +29,7 @@ import Foundation
 
 // Response model for compareDocumentOnline operation.
 public class CompareDocumentOnlineResponse {
-    private let model : DocumentResponse?;
+    private let model : CompareDocumentResponse?;
     private let document : [String: Data]?;
 
     private enum CodingKeys: String, CodingKey {
@@ -39,13 +39,13 @@ public class CompareDocumentOnlineResponse {
     }
 
     // Initializes a new instance of the CompareDocumentOnlineResponse class.
-    public init(model : DocumentResponse?, document : [String: Data]?) {
+    public init(model : CompareDocumentResponse?, document : [String: Data]?) {
         self.model = model;
         self.document = document;
     }
 
-    // The REST response with a document description.
-    public func getModel() -> DocumentResponse? {
+    // The REST response with a description of the document produced by the comparison.
+    public func getModel() -> CompareDocumentResponse? {
         return self.model;
     }
 

@@ -614,7 +614,7 @@ public class WordsAPI : Encryptor {
 
     // Async representation of compareDocument method
     // Compares two documents.
-    public func compareDocument(request : CompareDocumentRequest, callback : @escaping (_ response : DocumentResponse?, _ error : Error?) -> ()) {
+    public func compareDocument(request : CompareDocumentRequest, callback : @escaping (_ response : CompareDocumentResponse?, _ error : Error?) -> ()) {
         do {
             if (self.apiInvoker == nil) {
     #if os(Linux)
@@ -632,7 +632,7 @@ public class WordsAPI : Encryptor {
                     }
                     else {
                         do {
-                            callback(try request.deserializeResponse(data: response!, headers: headers) as? DocumentResponse, nil);
+                            callback(try request.deserializeResponse(data: response!, headers: headers) as? CompareDocumentResponse, nil);
                         }
                         catch let deserializeError {
                             callback(nil, deserializeError);
@@ -648,9 +648,9 @@ public class WordsAPI : Encryptor {
 
     // Sync representation of compareDocument method
     // Compares two documents.
-    public func compareDocument(request : CompareDocumentRequest) throws -> DocumentResponse {
+    public func compareDocument(request : CompareDocumentRequest) throws -> CompareDocumentResponse {
         let semaphore = DispatchSemaphore(value: 0);
-        var responseObject : DocumentResponse? = nil;
+        var responseObject : CompareDocumentResponse? = nil;
         var responseError : Error? = nil;
         self.compareDocument(request : request, callback: { response, error in
             responseObject = response;

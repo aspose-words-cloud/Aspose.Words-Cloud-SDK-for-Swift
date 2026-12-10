@@ -73,6 +73,7 @@ class ObjectSerializer {
         "CommentsResponse, _": CommentsResponse.self,
         "CommentUpdate, _": CommentUpdate.self,
         "CompareData, _": CompareData.self,
+        "CompareDocumentResponse, _": CompareDocumentResponse.self,
         "CompareOptions, _": CompareOptions.self,
         "CompressOptions, _": CompressOptions.self,
         "CompressResponse, _": CompressResponse.self,
