@@ -455,7 +455,7 @@ Add link to this repository as dependency to your Package.swift:
 
 dependencies: [
     // Dependencies declare other packages that this package depends on.
-    .package(url: "https://github.com/aspose-words-cloud/Aspose.Words-Cloud-SDK-for-Swift.git", from: "26.11.0")
+    .package(url: "https://github.com/aspose-words-cloud/Aspose.Words-Cloud-SDK-for-Swift.git", from: "26.12.0")
 ],
 targets: [
     // Targets are the basic building blocks of a package. A target can define a module or a test suite.
