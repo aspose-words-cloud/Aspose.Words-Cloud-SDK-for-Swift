@@ -248,7 +248,7 @@ public class CompareDocumentRequest : WordsApiRequest {
 
     // Deserialize response of this request
     public func deserializeResponse(data : Data, headers : [String: String]) throws -> Any? {
-        return try ObjectSerializer.deserialize(type: DocumentResponse.self, from: data);
+        return try ObjectSerializer.deserialize(type: CompareDocumentResponse.self, from: data);
     }
 
     public func getOriginalRequest() -> WordsApiRequest {

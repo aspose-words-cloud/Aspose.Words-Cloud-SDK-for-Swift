@@ -211,7 +211,7 @@ public class CompareDocumentOnlineRequest : WordsApiRequest {
         let multipart = try ObjectSerializer.parseMultipart(data: data);
         return CompareDocumentOnlineResponse(
             model: try ObjectSerializer.deserialize(
-                type: DocumentResponse.self,
+                type: CompareDocumentResponse.self,
                 from: (try ObjectSerializer.getMultipartByName(multipart: multipart, name: "Model")).getBody()
             ),
             document: try ObjectSerializer.parseFilesCollection(part: try ObjectSerializer.getMultipartByName(multipart: multipart, name: "Document"))

@@ -40,6 +40,9 @@ public class SvgSaveOptionsData : FixedPageSaveOptionsData {
 
         // Enum value "usePlacedGlyphs"
         case usePlacedGlyphs = "UsePlacedGlyphs"
+
+        // Enum value "useWebFonts"
+        case useWebFonts = "UseWebFonts"
     }
 
     // Field of exportEmbeddedImages. Container class for svg save options.
