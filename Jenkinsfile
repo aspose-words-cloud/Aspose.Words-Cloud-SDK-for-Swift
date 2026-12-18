@@ -61,7 +61,7 @@ node('sdk-linux') {
                     }
                     
                     stage('clean-compiled'){
-                        sh "rm -rf %s"
+                        sh "rm -rf .build"
                     }
                 }
             }
@@ -86,7 +86,7 @@ node('sdk-linux') {
                     }
                     
                     stage('clean-compiled'){
-                        sh "rm -rf %s"
+                        sh "rm -rf .build"
                     }
                 } 
             }
