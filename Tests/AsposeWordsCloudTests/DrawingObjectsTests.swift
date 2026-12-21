@@ -270,7 +270,7 @@ class DrawingObjectsTests: BaseTestContext {
         .setWidth(width: 0)
         .setHeight(height: 0)
         .setWrapType(wrapType: DrawingObjectInsertData.WrapType.inline);
-      let request = InsertDrawingObjectByReferenceRequest(name: remoteFileName, drawingObject: requestDrawingObject as! DrawingObjectInsertData, nodePath: "", folder: remoteDataFolder);
+      let request = InsertDrawingObjectByReferenceRequest(name: remoteFileName, drawingObject: (requestDrawingObject as! DrawingObjectInsertData), nodePath: "", folder: remoteDataFolder);
        _ = try super.getApi().insertDrawingObjectByReference(request: request);
     }
 
@@ -288,7 +288,7 @@ class DrawingObjectsTests: BaseTestContext {
         .setWidth(width: 0)
         .setHeight(height: 0)
         .setWrapType(wrapType: DrawingObjectInsertData.WrapType.inline);
-      let request = InsertDrawingObjectByReferenceOnlineRequest(document: requestDocument, drawingObject: requestDrawingObject as! DrawingObjectInsertData, nodePath: "");
+      let request = InsertDrawingObjectByReferenceOnlineRequest(document: requestDocument, drawingObject: (requestDrawingObject as! DrawingObjectInsertData), nodePath: "");
        _ = try super.getApi().insertDrawingObjectByReferenceOnline(request: request);
     }
 

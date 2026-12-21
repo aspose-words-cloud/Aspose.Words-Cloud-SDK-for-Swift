@@ -138,7 +138,7 @@ class StructuredDocumentTagTests: BaseTestContext {
       ];
       let requestStructuredDocumentTag = StructuredDocumentTagUpdate()
         .setListItems(listItems: requestStructuredDocumentTagListItems);
-      let request = UpdateStructuredDocumentTagRequest(name: remoteFileName, index: 0, structuredDocumentTag: requestStructuredDocumentTag as! StructuredDocumentTagUpdate, nodePath: "sections/0/body/paragraphs/0", folder: remoteDataFolder);
+      let request = UpdateStructuredDocumentTagRequest(name: remoteFileName, index: 0, structuredDocumentTag: (requestStructuredDocumentTag as! StructuredDocumentTagUpdate), nodePath: "sections/0/body/paragraphs/0", folder: remoteDataFolder);
        _ = try super.getApi().updateStructuredDocumentTag(request: request);
     }
 
@@ -157,7 +157,7 @@ class StructuredDocumentTagTests: BaseTestContext {
       ];
       let requestStructuredDocumentTag = StructuredDocumentTagUpdate()
         .setListItems(listItems: requestStructuredDocumentTagListItems);
-      let request = UpdateStructuredDocumentTagOnlineRequest(document: requestDocument, structuredDocumentTag: requestStructuredDocumentTag as! StructuredDocumentTagUpdate, index: 0, nodePath: "sections/0/body/paragraphs/0");
+      let request = UpdateStructuredDocumentTagOnlineRequest(document: requestDocument, structuredDocumentTag: (requestStructuredDocumentTag as! StructuredDocumentTagUpdate), index: 0, nodePath: "sections/0/body/paragraphs/0");
        _ = try super.getApi().updateStructuredDocumentTagOnline(request: request);
     }
 }

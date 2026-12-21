@@ -54,7 +54,7 @@ class SignatureTests: BaseTestContext {
 
       let request = GetSignaturesRequest(name: remoteName, folder: remoteFolder);
        let actual = try super.getApi().getSignatures(request: request);
-      if (!(actual.getSignatures() != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
+      if (!((actual.getSignatures() as Any?) != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
       if (!(actual.getSignatures()?.count == 1)) { XCTFail("actual.getSignatures()?.count == 1"); return; }
     }
 
@@ -63,7 +63,7 @@ class SignatureTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFolder + "/" + signedDocument, isDirectory: false))!;
       let request = GetSignaturesOnlineRequest(document: requestDocument);
        let actual = try super.getApi().getSignaturesOnline(request: request);
-      if (!(actual.getSignatures() != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
+      if (!((actual.getSignatures() as Any?) != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
       if (!(actual.getSignatures()?.count == 1)) { XCTFail("actual.getSignatures()?.count == 1"); return; }
     }
 
@@ -75,7 +75,7 @@ class SignatureTests: BaseTestContext {
 
       let request = RemoveAllSignaturesRequest(name: remoteName, folder: remoteFolder);
        let actual = try super.getApi().removeAllSignatures(request: request);
-      if (!(actual.getSignatures() != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
+      if (!((actual.getSignatures() as Any?) != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
       if (!(actual.getSignatures()?.count == 0)) { XCTFail("actual.getSignatures()?.count == 0"); return; }
     }
 
@@ -84,7 +84,7 @@ class SignatureTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFolder + "/" + signedDocument, isDirectory: false))!;
       let request = RemoveAllSignaturesOnlineRequest(document: requestDocument);
        let actual = try super.getApi().removeAllSignaturesOnline(request: request);
-      if (!(actual.getModel()!.getSignatures() != nil)) { XCTFail("actual.getModel()!.getSignatures() != nil"); return; }
+      if (!((actual.getModel()!.getSignatures() as Any?) != nil)) { XCTFail("actual.getModel()!.getSignatures() != nil"); return; }
       if (!(actual.getModel()!.getSignatures()?.count == 0)) { XCTFail("actual.getModel()!.getSignatures()?.count == 0"); return; }
     }
 
@@ -98,7 +98,7 @@ class SignatureTests: BaseTestContext {
 
       let request = SignDocumentRequest(name: remoteName, certificatePath: remoteFolder + "/" + remoteCertificateName, certificatePassword: certificatePassword, folder: remoteFolder);
        let actual = try super.getApi().signDocument(request: request);
-      if (!(actual.getSignatures() != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
+      if (!((actual.getSignatures() as Any?) != nil)) { XCTFail("actual.getSignatures() != nil"); return; }
       if (!(actual.getSignatures()?.count == 1)) { XCTFail("actual.getSignatures()?.count == 1"); return; }
     }
 
@@ -111,7 +111,7 @@ class SignatureTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFolder + "/" + unsignedDocument, isDirectory: false))!;
       let request = SignDocumentOnlineRequest(document: requestDocument, certificatePath: remoteFolder + "/" + remoteCertificateName, certificatePassword: certificatePassword);
        let actual = try super.getApi().signDocumentOnline(request: request);
-      if (!(actual.getModel()!.getSignatures() != nil)) { XCTFail("actual.getModel()!.getSignatures() != nil"); return; }
+      if (!((actual.getModel()!.getSignatures() as Any?) != nil)) { XCTFail("actual.getModel()!.getSignatures() != nil"); return; }
       if (!(actual.getModel()!.getSignatures()?.count == 1)) { XCTFail("actual.getModel()!.getSignatures()?.count == 1"); return; }
     }
 }

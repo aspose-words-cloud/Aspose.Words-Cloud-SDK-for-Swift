@@ -56,7 +56,7 @@ class CommentTests: BaseTestContext {
 
       let request = GetCommentRequest(name: remoteFileName, commentIndex: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getComment(request: request);
-      if (!(actual.getComment() != nil)) { XCTFail("actual.getComment() != nil"); return; }
+      if (!((actual.getComment() as Any?) != nil)) { XCTFail("actual.getComment() != nil"); return; }
       if (!(actual.getComment()!.getText() == "Comment 1" + "\r\n\r\n")) { XCTFail("actual.getComment()!.getText() == " + "Comment 1" + "\r\n\r\n"); return; }
     }
 
@@ -75,8 +75,8 @@ class CommentTests: BaseTestContext {
 
       let request = GetCommentsRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getComments(request: request);
-      if (!(actual.getComments() != nil)) { XCTFail("actual.getComments() != nil"); return; }
-      if (!(actual.getComments()!.getCommentList() != nil)) { XCTFail("actual.getComments()!.getCommentList() != nil"); return; }
+      if (!((actual.getComments() as Any?) != nil)) { XCTFail("actual.getComments() != nil"); return; }
+      if (!((actual.getComments()!.getCommentList() as Any?) != nil)) { XCTFail("actual.getComments()!.getCommentList() != nil"); return; }
       if (!(actual.getComments()!.getCommentList()?.count == 1)) { XCTFail("actual.getComments()!.getCommentList()?.count == 1"); return; }
       if (!(actual.getComments()!.getCommentList()![0].getText() == "Comment 1" + "\r\n\r\n")) { XCTFail("actual.getComments()!.getCommentList()![0].getText() == " + "Comment 1" + "\r\n\r\n"); return; }
     }
@@ -101,17 +101,17 @@ class CommentTests: BaseTestContext {
         .setOffset(offset: 0)
         .setNodeId(nodeId: "0.3.0.3");
       let requestComment = CommentInsert()
-        .setRangeStart(rangeStart: requestCommentRangeStart as! PositionInsideNode)
-        .setRangeEnd(rangeEnd: requestCommentRangeEnd as! PositionInsideNode)
+        .setRangeStart(rangeStart: (requestCommentRangeStart as! PositionInsideNode))
+        .setRangeEnd(rangeEnd: (requestCommentRangeEnd as! PositionInsideNode))
         .setAuthor(author: "Imran Anwar")
         .setInitial(initial: "IA")
         .setText(text: "A new Comment");
-      let request = InsertCommentRequest(name: remoteFileName, comment: requestComment as! CommentInsert, folder: remoteDataFolder);
+      let request = InsertCommentRequest(name: remoteFileName, comment: (requestComment as! CommentInsert), folder: remoteDataFolder);
        let actual = try super.getApi().insertComment(request: request);
-      if (!(actual.getComment() != nil)) { XCTFail("actual.getComment() != nil"); return; }
+      if (!((actual.getComment() as Any?) != nil)) { XCTFail("actual.getComment() != nil"); return; }
       if (!(actual.getComment()!.getText() == "A new Comment" + "\r\n")) { XCTFail("actual.getComment()!.getText() == " + "A new Comment" + "\r\n"); return; }
-      if (!(actual.getComment()!.getRangeStart() != nil)) { XCTFail("actual.getComment()!.getRangeStart() != nil"); return; }
-      if (!(actual.getComment()!.getRangeStart()!.getNode() != nil)) { XCTFail("actual.getComment()!.getRangeStart()!.getNode() != nil"); return; }
+      if (!((actual.getComment()!.getRangeStart() as Any?) != nil)) { XCTFail("actual.getComment()!.getRangeStart() != nil"); return; }
+      if (!((actual.getComment()!.getRangeStart()!.getNode() as Any?) != nil)) { XCTFail("actual.getComment()!.getRangeStart()!.getNode() != nil"); return; }
       if (!(actual.getComment()!.getRangeStart()!.getNode()!.getNodeId() == "0.3.0.4")) { XCTFail("actual.getComment()!.getRangeStart()!.getNode()!.getNodeId() == " + "0.3.0.4"); return; }
     }
 
@@ -125,12 +125,12 @@ class CommentTests: BaseTestContext {
         .setOffset(offset: 0)
         .setNodeId(nodeId: "0.3.0.3");
       let requestComment = CommentInsert()
-        .setRangeStart(rangeStart: requestCommentRangeStart as! PositionInsideNode)
-        .setRangeEnd(rangeEnd: requestCommentRangeEnd as! PositionInsideNode)
+        .setRangeStart(rangeStart: (requestCommentRangeStart as! PositionInsideNode))
+        .setRangeEnd(rangeEnd: (requestCommentRangeEnd as! PositionInsideNode))
         .setAuthor(author: "Imran Anwar")
         .setInitial(initial: "IA")
         .setText(text: "A new Comment");
-      let request = InsertCommentOnlineRequest(document: requestDocument, comment: requestComment as! CommentInsert);
+      let request = InsertCommentOnlineRequest(document: requestDocument, comment: (requestComment as! CommentInsert));
        _ = try super.getApi().insertCommentOnline(request: request);
     }
 
@@ -147,17 +147,17 @@ class CommentTests: BaseTestContext {
         .setOffset(offset: 0)
         .setNodeId(nodeId: "0.3.0");
       let requestComment = CommentUpdate()
-        .setRangeStart(rangeStart: requestCommentRangeStart as! PositionInsideNode)
-        .setRangeEnd(rangeEnd: requestCommentRangeEnd as! PositionInsideNode)
+        .setRangeStart(rangeStart: (requestCommentRangeStart as! PositionInsideNode))
+        .setRangeEnd(rangeEnd: (requestCommentRangeEnd as! PositionInsideNode))
         .setAuthor(author: "Imran Anwar")
         .setInitial(initial: "IA")
         .setText(text: "A new Comment");
-      let request = UpdateCommentRequest(name: remoteFileName, commentIndex: 0, comment: requestComment as! CommentUpdate, folder: remoteDataFolder);
+      let request = UpdateCommentRequest(name: remoteFileName, commentIndex: 0, comment: (requestComment as! CommentUpdate), folder: remoteDataFolder);
        let actual = try super.getApi().updateComment(request: request);
-      if (!(actual.getComment() != nil)) { XCTFail("actual.getComment() != nil"); return; }
+      if (!((actual.getComment() as Any?) != nil)) { XCTFail("actual.getComment() != nil"); return; }
       if (!(actual.getComment()!.getText() == "A new Comment" + "\r\n")) { XCTFail("actual.getComment()!.getText() == " + "A new Comment" + "\r\n"); return; }
-      if (!(actual.getComment()!.getRangeStart() != nil)) { XCTFail("actual.getComment()!.getRangeStart() != nil"); return; }
-      if (!(actual.getComment()!.getRangeStart()!.getNode() != nil)) { XCTFail("actual.getComment()!.getRangeStart()!.getNode() != nil"); return; }
+      if (!((actual.getComment()!.getRangeStart() as Any?) != nil)) { XCTFail("actual.getComment()!.getRangeStart() != nil"); return; }
+      if (!((actual.getComment()!.getRangeStart()!.getNode() as Any?) != nil)) { XCTFail("actual.getComment()!.getRangeStart()!.getNode() != nil"); return; }
       if (!(actual.getComment()!.getRangeStart()!.getNode()!.getNodeId() == "0.3.0.1")) { XCTFail("actual.getComment()!.getRangeStart()!.getNode()!.getNodeId() == " + "0.3.0.1"); return; }
     }
 
@@ -171,12 +171,12 @@ class CommentTests: BaseTestContext {
         .setOffset(offset: 0)
         .setNodeId(nodeId: "0.3.0");
       let requestComment = CommentUpdate()
-        .setRangeStart(rangeStart: requestCommentRangeStart as! PositionInsideNode)
-        .setRangeEnd(rangeEnd: requestCommentRangeEnd as! PositionInsideNode)
+        .setRangeStart(rangeStart: (requestCommentRangeStart as! PositionInsideNode))
+        .setRangeEnd(rangeEnd: (requestCommentRangeEnd as! PositionInsideNode))
         .setAuthor(author: "Imran Anwar")
         .setInitial(initial: "IA")
         .setText(text: "A new Comment");
-      let request = UpdateCommentOnlineRequest(document: requestDocument, commentIndex: 0, comment: requestComment as! CommentUpdate);
+      let request = UpdateCommentOnlineRequest(document: requestDocument, commentIndex: 0, comment: (requestComment as! CommentUpdate));
        _ = try super.getApi().updateCommentOnline(request: request);
     }
 

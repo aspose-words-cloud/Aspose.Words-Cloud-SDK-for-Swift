@@ -65,9 +65,9 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = UpdateFormFieldRequest(name: remoteFileName, index: 0, formField: requestFormField as! FormFieldTextInput, nodePath: "sections/0", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
+      let request = UpdateFormFieldRequest(name: remoteFileName, index: 0, formField: (requestFormField as! FormFieldTextInput), nodePath: "sections/0", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().updateFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
       if (!(actual.getFormField()!.getStatusText() == "")) { XCTFail("actual.getFormField()!.getStatusText() == " + ""); return; }
     }
@@ -83,7 +83,7 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = UpdateFormFieldOnlineRequest(document: requestDocument, formField: requestFormField as! FormFieldTextInput, index: 0, nodePath: "sections/0");
+      let request = UpdateFormFieldOnlineRequest(document: requestDocument, formField: (requestFormField as! FormFieldTextInput), index: 0, nodePath: "sections/0");
        _ = try super.getApi().updateFormFieldOnline(request: request);
     }
 
@@ -101,9 +101,9 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = UpdateFormFieldRequest(name: remoteFileName, index: 0, formField: requestFormField as! FormFieldTextInput, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
+      let request = UpdateFormFieldRequest(name: remoteFileName, index: 0, formField: (requestFormField as! FormFieldTextInput), folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().updateFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
       if (!(actual.getFormField()!.getStatusText() == "")) { XCTFail("actual.getFormField()!.getStatusText() == " + ""); return; }
     }
@@ -116,7 +116,7 @@ class FormFieldTests: BaseTestContext {
 
       let request = GetFormFieldRequest(name: remoteFileName, index: 0, nodePath: "sections/0", folder: remoteDataFolder);
        let actual = try super.getApi().getFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
     }
 
@@ -135,7 +135,7 @@ class FormFieldTests: BaseTestContext {
 
       let request = GetFormFieldRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
     }
 
@@ -147,8 +147,8 @@ class FormFieldTests: BaseTestContext {
 
       let request = GetFormFieldsRequest(name: remoteFileName, nodePath: "sections/0", folder: remoteDataFolder);
        let actual = try super.getApi().getFormFields(request: request);
-      if (!(actual.getFormFields() != nil)) { XCTFail("actual.getFormFields() != nil"); return; }
-      if (!(actual.getFormFields()!.getList() != nil)) { XCTFail("actual.getFormFields()!.getList() != nil"); return; }
+      if (!((actual.getFormFields() as Any?) != nil)) { XCTFail("actual.getFormFields() != nil"); return; }
+      if (!((actual.getFormFields()!.getList() as Any?) != nil)) { XCTFail("actual.getFormFields()!.getList() != nil"); return; }
       if (!(actual.getFormFields()!.getList()?.count == 5)) { XCTFail("actual.getFormFields()!.getList()?.count == 5"); return; }
       if (!(actual.getFormFields()!.getList()![0].getName() == "FullName")) { XCTFail("actual.getFormFields()!.getList()![0].getName() == " + "FullName"); return; }
     }
@@ -168,8 +168,8 @@ class FormFieldTests: BaseTestContext {
 
       let request = GetFormFieldsRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getFormFields(request: request);
-      if (!(actual.getFormFields() != nil)) { XCTFail("actual.getFormFields() != nil"); return; }
-      if (!(actual.getFormFields()!.getList() != nil)) { XCTFail("actual.getFormFields()!.getList() != nil"); return; }
+      if (!((actual.getFormFields() as Any?) != nil)) { XCTFail("actual.getFormFields() != nil"); return; }
+      if (!((actual.getFormFields()!.getList() as Any?) != nil)) { XCTFail("actual.getFormFields()!.getList() != nil"); return; }
       if (!(actual.getFormFields()!.getList()?.count == 5)) { XCTFail("actual.getFormFields()!.getList()?.count == 5"); return; }
       if (!(actual.getFormFields()!.getList()![0].getName() == "FullName")) { XCTFail("actual.getFormFields()!.getList()![0].getName() == " + "FullName"); return; }
     }
@@ -188,9 +188,9 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = InsertFormFieldRequest(name: remoteFileName, formField: requestFormField as! FormFieldTextInput, nodePath: "sections/0/paragraphs/0", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
+      let request = InsertFormFieldRequest(name: remoteFileName, formField: (requestFormField as! FormFieldTextInput), nodePath: "sections/0/paragraphs/0", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().insertFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
       if (!(actual.getFormField()!.getStatusText() == "")) { XCTFail("actual.getFormField()!.getStatusText() == " + ""); return; }
     }
@@ -206,7 +206,7 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = InsertFormFieldOnlineRequest(document: requestDocument, formField: requestFormField as! FormFieldTextInput, nodePath: "sections/0/paragraphs/0");
+      let request = InsertFormFieldOnlineRequest(document: requestDocument, formField: (requestFormField as! FormFieldTextInput), nodePath: "sections/0/paragraphs/0");
        _ = try super.getApi().insertFormFieldOnline(request: request);
     }
 
@@ -224,9 +224,9 @@ class FormFieldTests: BaseTestContext {
         .setEnabled(enabled: true)
         .setStatusText(statusText: "")
         .setCalculateOnExit(calculateOnExit: true);
-      let request = InsertFormFieldRequest(name: remoteFileName, formField: requestFormField as! FormFieldTextInput, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
+      let request = InsertFormFieldRequest(name: remoteFileName, formField: (requestFormField as! FormFieldTextInput), folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().insertFormField(request: request);
-      if (!(actual.getFormField() != nil)) { XCTFail("actual.getFormField() != nil"); return; }
+      if (!((actual.getFormField() as Any?) != nil)) { XCTFail("actual.getFormField() != nil"); return; }
       if (!(actual.getFormField()!.getName() == "FullName")) { XCTFail("actual.getFormField()!.getName() == " + "FullName"); return; }
       if (!(actual.getFormField()!.getStatusText() == "")) { XCTFail("actual.getFormField()!.getStatusText() == " + ""); return; }
     }

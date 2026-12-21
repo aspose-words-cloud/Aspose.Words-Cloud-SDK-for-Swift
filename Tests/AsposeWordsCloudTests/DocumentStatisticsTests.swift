@@ -46,7 +46,7 @@ class DocumentStatisticsTests: BaseTestContext {
 
       let request = GetDocumentStatisticsRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getDocumentStatistics(request: request);
-      if (!(actual.getStatData() != nil)) { XCTFail("actual.getStatData() != nil"); return; }
+      if (!((actual.getStatData() as Any?) != nil)) { XCTFail("actual.getStatData() != nil"); return; }
       if (!(actual.getStatData()!.getWordCount() == 10)) { XCTFail("actual.getStatData()!.getWordCount() == 10"); return; }
     }
 

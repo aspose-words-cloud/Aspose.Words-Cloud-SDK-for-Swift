@@ -81,10 +81,10 @@ class TextTests: BaseTestContext {
 
       let request = SearchRequest(name: remoteFileName, pattern: "aspose", folder: remoteDataFolder);
        let actual = try super.getApi().search(request: request);
-      if (!(actual.getSearchResults() != nil)) { XCTFail("actual.getSearchResults() != nil"); return; }
-      if (!(actual.getSearchResults()!.getResultsList() != nil)) { XCTFail("actual.getSearchResults()!.getResultsList() != nil"); return; }
+      if (!((actual.getSearchResults() as Any?) != nil)) { XCTFail("actual.getSearchResults() != nil"); return; }
+      if (!((actual.getSearchResults()!.getResultsList() as Any?) != nil)) { XCTFail("actual.getSearchResults()!.getResultsList() != nil"); return; }
       if (!(actual.getSearchResults()!.getResultsList()?.count == 23)) { XCTFail("actual.getSearchResults()!.getResultsList()?.count == 23"); return; }
-      if (!(actual.getSearchResults()!.getResultsList()![0].getRangeStart() != nil)) { XCTFail("actual.getSearchResults()!.getResultsList()![0].getRangeStart() != nil"); return; }
+      if (!((actual.getSearchResults()!.getResultsList()![0].getRangeStart() as Any?) != nil)) { XCTFail("actual.getSearchResults()!.getResultsList()![0].getRangeStart() != nil"); return; }
       if (!(actual.getSearchResults()!.getResultsList()![0].getRangeStart()!.getOffset() == 65)) { XCTFail("actual.getSearchResults()!.getResultsList()![0].getRangeStart()!.getOffset() == 65"); return; }
     }
 

@@ -48,8 +48,8 @@ class SplitDocumentToFormatTests: BaseTestContext {
 
       let request = SplitDocumentRequest(name: remoteFileName, format: "text", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/TestSplitDocument.text", from: 1, to: 2);
        let actual = try super.getApi().splitDocument(request: request);
-      if (!(actual.getSplitResult() != nil)) { XCTFail("actual.getSplitResult() != nil"); return; }
-      if (!(actual.getSplitResult()!.getPages() != nil)) { XCTFail("actual.getSplitResult()!.getPages() != nil"); return; }
+      if (!((actual.getSplitResult() as Any?) != nil)) { XCTFail("actual.getSplitResult() != nil"); return; }
+      if (!((actual.getSplitResult()!.getPages() as Any?) != nil)) { XCTFail("actual.getSplitResult()!.getPages() != nil"); return; }
       if (!(actual.getSplitResult()!.getPages()?.count == 2)) { XCTFail("actual.getSplitResult()!.getPages()?.count == 2"); return; }
     }
 
@@ -62,8 +62,8 @@ class SplitDocumentToFormatTests: BaseTestContext {
       let request = SplitDocumentJobRequest(name: remoteFileName, format: "text", folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/TestSplitDocument.text", from: 1, to: 2);
       let jobHandler = try super.getApi().splitDocumentJob(request: request);
       let actual = try jobHandler.waitResult(updateInterval: 3.0);
-      if (!(actual.getSplitResult() != nil)) { XCTFail("actual.getSplitResult() != nil"); return; }
-      if (!(actual.getSplitResult()!.getPages() != nil)) { XCTFail("actual.getSplitResult()!.getPages() != nil"); return; }
+      if (!((actual.getSplitResult() as Any?) != nil)) { XCTFail("actual.getSplitResult() != nil"); return; }
+      if (!((actual.getSplitResult()!.getPages() as Any?) != nil)) { XCTFail("actual.getSplitResult()!.getPages() != nil"); return; }
       if (!(actual.getSplitResult()!.getPages()?.count == 2)) { XCTFail("actual.getSplitResult()!.getPages()?.count == 2"); return; }
     }
 

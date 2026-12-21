@@ -48,7 +48,7 @@ class ExecuteTemplateTests: BaseTestContext {
 
       let request = ExecuteMailMergeRequest(name: remoteFileName, data: localDataFile, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().executeMailMerge(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestExecuteTemplate.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestExecuteTemplate.docx"); return; }
     }
 

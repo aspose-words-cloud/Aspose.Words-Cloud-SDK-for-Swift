@@ -59,7 +59,7 @@ class StylesTests: BaseTestContext {
 
       let request = GetStylesRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getStyles(request: request);
-      if (!(actual.getStyles() != nil)) { XCTFail("actual.getStyles() != nil"); return; }
+      if (!((actual.getStyles() as Any?) != nil)) { XCTFail("actual.getStyles() != nil"); return; }
       if (!(actual.getStyles()?.count == 22)) { XCTFail("actual.getStyles()?.count == 22"); return; }
       if (!(actual.getStyles()![0].getName() == "Default Paragraph Font")) { XCTFail("actual.getStyles()![0].getName() == " + "Default Paragraph Font"); return; }
     }
@@ -79,7 +79,7 @@ class StylesTests: BaseTestContext {
 
       let request = GetStyleRequest(name: remoteFileName, styleName: "Heading 1", folder: remoteDataFolder);
        let actual = try super.getApi().getStyle(request: request);
-      if (!(actual.getStyle() != nil)) { XCTFail("actual.getStyle() != nil"); return; }
+      if (!((actual.getStyle() as Any?) != nil)) { XCTFail("actual.getStyle() != nil"); return; }
       if (!(actual.getStyle()!.getName() == "Heading 1")) { XCTFail("actual.getStyle()!.getName() == " + "Heading 1"); return; }
     }
 
@@ -100,7 +100,7 @@ class StylesTests: BaseTestContext {
         .setName(name: "My Style");
       let request = UpdateStyleRequest(name: remoteFileName, styleName: "Heading 1", styleUpdate: requestStyleUpdate, folder: remoteDataFolder);
        let actual = try super.getApi().updateStyle(request: request);
-      if (!(actual.getStyle() != nil)) { XCTFail("actual.getStyle() != nil"); return; }
+      if (!((actual.getStyle() as Any?) != nil)) { XCTFail("actual.getStyle() != nil"); return; }
       if (!(actual.getStyle()!.getName() == "My Style")) { XCTFail("actual.getStyle()!.getName() == " + "My Style"); return; }
     }
 
@@ -124,7 +124,7 @@ class StylesTests: BaseTestContext {
         .setStyleType(styleType: StyleInsert.StyleType.paragraph);
       let request = InsertStyleRequest(name: remoteFileName, styleInsert: requestStyleInsert, folder: remoteDataFolder);
        let actual = try super.getApi().insertStyle(request: request);
-      if (!(actual.getStyle() != nil)) { XCTFail("actual.getStyle() != nil"); return; }
+      if (!((actual.getStyle() as Any?) != nil)) { XCTFail("actual.getStyle() != nil"); return; }
       if (!(actual.getStyle()!.getName() == "My Style")) { XCTFail("actual.getStyle()!.getName() == " + "My Style"); return; }
     }
 
@@ -148,7 +148,7 @@ class StylesTests: BaseTestContext {
         .setStyleName(styleName: "Heading 1");
       let request = CopyStyleRequest(name: remoteFileName, styleCopy: requestStyleCopy, folder: remoteDataFolder);
        let actual = try super.getApi().copyStyle(request: request);
-      if (!(actual.getStyle() != nil)) { XCTFail("actual.getStyle() != nil"); return; }
+      if (!((actual.getStyle() as Any?) != nil)) { XCTFail("actual.getStyle() != nil"); return; }
       if (!(actual.getStyle()!.getName() == "Heading 1_0")) { XCTFail("actual.getStyle()!.getName() == " + "Heading 1_0"); return; }
     }
 
@@ -169,7 +169,7 @@ class StylesTests: BaseTestContext {
 
       let request = GetStyleFromDocumentElementRequest(name: remoteFileName, styledNodePath: "paragraphs/1/paragraphFormat", folder: remoteDataFolder);
        let actual = try super.getApi().getStyleFromDocumentElement(request: request);
-      if (!(actual.getStyle() != nil)) { XCTFail("actual.getStyle() != nil"); return; }
+      if (!((actual.getStyle() as Any?) != nil)) { XCTFail("actual.getStyle() != nil"); return; }
       if (!(actual.getStyle()!.getName() == "TOC 1")) { XCTFail("actual.getStyle()!.getName() == " + "TOC 1"); return; }
     }
 

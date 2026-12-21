@@ -48,7 +48,7 @@ class CompressDocumentTests: BaseTestContext {
       let requestCompressOptions = CompressOptions();
       let request = CompressDocumentRequest(name: remoteName, compressOptions: requestCompressOptions, folder: remoteFolder);
        let actual = try super.getApi().compressDocument(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
     }
 
     // Test for compression document online.

@@ -46,7 +46,7 @@ class DocumentTests: BaseTestContext {
 
       let request = GetDocumentRequest(documentName: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getDocument(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestGetDocument.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestGetDocument.docx"); return; }
     }
 
@@ -56,7 +56,7 @@ class DocumentTests: BaseTestContext {
 
       let request = CreateDocumentRequest(fileName: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().createDocument(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestCreateDocument.doc")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestCreateDocument.doc"); return; }
     }
 }

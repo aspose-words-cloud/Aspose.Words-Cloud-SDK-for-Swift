@@ -53,10 +53,10 @@ class ConvertDocumentTests: BaseTestContext {
 
       let requestSaveOptionsData = PdfSaveOptionsData()
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/TestSaveAs.pdf");
-      let request = SaveAsRequest(name: remoteName, saveOptionsData: requestSaveOptionsData as! PdfSaveOptionsData, folder: remoteFolder);
+      let request = SaveAsRequest(name: remoteName, saveOptionsData: (requestSaveOptionsData as! PdfSaveOptionsData), folder: remoteFolder);
        let actual = try super.getApi().saveAs(request: request);
-      if (!(actual.getSaveResult() != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
-      if (!(actual.getSaveResult()!.getDestDocument() != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
+      if (!((actual.getSaveResult() as Any?) != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
+      if (!((actual.getSaveResult()!.getDestDocument() as Any?) != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
     }
 
     // Test for converting document online to one of the available formats.
@@ -66,7 +66,7 @@ class ConvertDocumentTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent("Common/" + localName, isDirectory: false))!;
       let requestSaveOptionsData = PdfSaveOptionsData()
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/TestSaveAs.pdf");
-      let request = SaveAsOnlineRequest(document: requestDocument, saveOptionsData: requestSaveOptionsData as! PdfSaveOptionsData);
+      let request = SaveAsOnlineRequest(document: requestDocument, saveOptionsData: (requestSaveOptionsData as! PdfSaveOptionsData));
        _ = try super.getApi().saveAsOnline(request: request);
     }
 
@@ -79,7 +79,7 @@ class ConvertDocumentTests: BaseTestContext {
         .setCssStyleSheetFileName(cssStyleSheetFileName: BaseTestContext.getRemoteTestOut() + "/TestSaveAsHtml.css")
         .setCssStyleSheetType(cssStyleSheetType: HtmlSaveOptionsData.CssStyleSheetType.external)
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/TestSaveAsHtml.html");
-      let request = SaveAsOnlineRequest(document: requestDocument, saveOptionsData: requestSaveOptionsData as! HtmlSaveOptionsData);
+      let request = SaveAsOnlineRequest(document: requestDocument, saveOptionsData: (requestSaveOptionsData as! HtmlSaveOptionsData));
        _ = try super.getApi().saveAsOnline(request: request);
     }
 
@@ -92,10 +92,10 @@ class ConvertDocumentTests: BaseTestContext {
 
       let requestSaveOptionsData = DocxSaveOptionsData()
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/TestSaveAsFromPdfToDoc.docx");
-      let request = SaveAsRequest(name: remoteName, saveOptionsData: requestSaveOptionsData as! DocxSaveOptionsData, folder: remoteFolder);
+      let request = SaveAsRequest(name: remoteName, saveOptionsData: (requestSaveOptionsData as! DocxSaveOptionsData), folder: remoteFolder);
        let actual = try super.getApi().saveAs(request: request);
-      if (!(actual.getSaveResult() != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
-      if (!(actual.getSaveResult()!.getDestDocument() != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
+      if (!((actual.getSaveResult() as Any?) != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
+      if (!((actual.getSaveResult()!.getDestDocument() as Any?) != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
     }
 
     // Test for converting document to one of the available formats.
@@ -107,10 +107,10 @@ class ConvertDocumentTests: BaseTestContext {
 
       let requestSaveOptions = TiffSaveOptionsData()
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/abc.tiff");
-      let request = SaveAsTiffRequest(name: remoteName, saveOptions: requestSaveOptions as! TiffSaveOptionsData, folder: remoteFolder);
+      let request = SaveAsTiffRequest(name: remoteName, saveOptions: (requestSaveOptions as! TiffSaveOptionsData), folder: remoteFolder);
        let actual = try super.getApi().saveAsTiff(request: request);
-      if (!(actual.getSaveResult() != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
-      if (!(actual.getSaveResult()!.getDestDocument() != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
+      if (!((actual.getSaveResult() as Any?) != nil)) { XCTFail("actual.getSaveResult() != nil"); return; }
+      if (!((actual.getSaveResult()!.getDestDocument() as Any?) != nil)) { XCTFail("actual.getSaveResult()!.getDestDocument() != nil"); return; }
     }
 
     // Test for converting document to one of the available formats.
@@ -120,7 +120,7 @@ class ConvertDocumentTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent("Common/" + localName, isDirectory: false))!;
       let requestSaveOptions = TiffSaveOptionsData()
         .setFileName(fileName: BaseTestContext.getRemoteTestOut() + "/abc.tiff");
-      let request = SaveAsTiffOnlineRequest(document: requestDocument, saveOptions: requestSaveOptions as! TiffSaveOptionsData);
+      let request = SaveAsTiffOnlineRequest(document: requestDocument, saveOptions: (requestSaveOptions as! TiffSaveOptionsData));
        _ = try super.getApi().saveAsTiffOnline(request: request);
     }
 

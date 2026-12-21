@@ -50,8 +50,8 @@ class RevisionsTests: BaseTestContext {
 
       let request = AcceptAllRevisionsRequest(name: remoteFileName, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().acceptAllRevisions(request: request);
-      if (!(actual.getResult() != nil)) { XCTFail("actual.getResult() != nil"); return; }
-      if (!(actual.getResult()!.getDest() != nil)) { XCTFail("actual.getResult()!.getDest() != nil"); return; }
+      if (!((actual.getResult() as Any?) != nil)) { XCTFail("actual.getResult() != nil"); return; }
+      if (!((actual.getResult()!.getDest() as Any?) != nil)) { XCTFail("actual.getResult()!.getDest() != nil"); return; }
     }
 
     // Test for accepting revisions in document online.
@@ -59,10 +59,10 @@ class RevisionsTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFile, isDirectory: false))!;
       let request = AcceptAllRevisionsOnlineRequest(document: requestDocument);
        let actual = try super.getApi().acceptAllRevisionsOnline(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
-      if (!(actual.getModel() != nil)) { XCTFail("actual.getModel() != nil"); return; }
-      if (!(actual.getModel()!.getResult() != nil)) { XCTFail("actual.getModel()!.getResult() != nil"); return; }
-      if (!(actual.getModel()!.getResult()!.getDest() != nil)) { XCTFail("actual.getModel()!.getResult()!.getDest() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getModel() as Any?) != nil)) { XCTFail("actual.getModel() != nil"); return; }
+      if (!((actual.getModel()!.getResult() as Any?) != nil)) { XCTFail("actual.getModel()!.getResult() != nil"); return; }
+      if (!((actual.getModel()!.getResult()!.getDest() as Any?) != nil)) { XCTFail("actual.getModel()!.getResult()!.getDest() != nil"); return; }
     }
 
     // Test for rejecting revisions in document.
@@ -73,8 +73,8 @@ class RevisionsTests: BaseTestContext {
 
       let request = RejectAllRevisionsRequest(name: remoteFileName, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().rejectAllRevisions(request: request);
-      if (!(actual.getResult() != nil)) { XCTFail("actual.getResult() != nil"); return; }
-      if (!(actual.getResult()!.getDest() != nil)) { XCTFail("actual.getResult()!.getDest() != nil"); return; }
+      if (!((actual.getResult() as Any?) != nil)) { XCTFail("actual.getResult() != nil"); return; }
+      if (!((actual.getResult()!.getDest() as Any?) != nil)) { XCTFail("actual.getResult()!.getDest() != nil"); return; }
     }
 
     // Test for rejecting revisions in document online.
@@ -82,10 +82,10 @@ class RevisionsTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFile, isDirectory: false))!;
       let request = RejectAllRevisionsOnlineRequest(document: requestDocument);
        let actual = try super.getApi().rejectAllRevisionsOnline(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
-      if (!(actual.getModel() != nil)) { XCTFail("actual.getModel() != nil"); return; }
-      if (!(actual.getModel()!.getResult() != nil)) { XCTFail("actual.getModel()!.getResult() != nil"); return; }
-      if (!(actual.getModel()!.getResult()!.getDest() != nil)) { XCTFail("actual.getModel()!.getResult()!.getDest() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getModel() as Any?) != nil)) { XCTFail("actual.getModel() != nil"); return; }
+      if (!((actual.getModel()!.getResult() as Any?) != nil)) { XCTFail("actual.getModel()!.getResult() != nil"); return; }
+      if (!((actual.getModel()!.getResult()!.getDest() as Any?) != nil)) { XCTFail("actual.getModel()!.getResult()!.getDest() != nil"); return; }
     }
 
     // Test for getting revisions from document.
@@ -96,7 +96,7 @@ class RevisionsTests: BaseTestContext {
 
       let request = GetAllRevisionsRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getAllRevisions(request: request);
-      if (!(actual.getRevisions() != nil)) { XCTFail("actual.getRevisions() != nil"); return; }
+      if (!((actual.getRevisions() as Any?) != nil)) { XCTFail("actual.getRevisions() != nil"); return; }
       if (!(actual.getRevisions()!.getRevisions()?.count == 6)) { XCTFail("actual.getRevisions()!.getRevisions()?.count == 6"); return; }
     }
 
@@ -105,7 +105,7 @@ class RevisionsTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFile, isDirectory: false))!;
       let request = GetAllRevisionsOnlineRequest(document: requestDocument);
        let actual = try super.getApi().getAllRevisionsOnline(request: request);
-      if (!(actual.getRevisions() != nil)) { XCTFail("actual.getRevisions() != nil"); return; }
+      if (!((actual.getRevisions() as Any?) != nil)) { XCTFail("actual.getRevisions() != nil"); return; }
       if (!(actual.getRevisions()!.getRevisions()?.count == 6)) { XCTFail("actual.getRevisions()!.getRevisions()?.count == 6"); return; }
     }
 }

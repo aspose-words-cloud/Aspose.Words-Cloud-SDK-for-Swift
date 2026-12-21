@@ -91,7 +91,7 @@ class RangeTests: BaseTestContext {
         .setDocumentName(documentName: remoteDataFolder + "/NewDoc.docx");
       let request = SaveAsRangeRequest(name: remoteFileName, rangeStartIdentifier: "id0.0.0", documentParameters: requestDocumentParameters, rangeEndIdentifier: "id0.0.1", folder: remoteDataFolder);
        let actual = try super.getApi().saveAsRange(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "NewDoc.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "NewDoc.docx"); return; }
     }
 
@@ -114,7 +114,7 @@ class RangeTests: BaseTestContext {
         .setText(text: "Replaced header");
       let request = ReplaceWithTextRequest(name: remoteFileName, rangeStartIdentifier: "id0.0.0", rangeText: requestRangeText, rangeEndIdentifier: "id0.0.1", folder: remoteDataFolder);
        let actual = try super.getApi().replaceWithText(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestReplaceWithText.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestReplaceWithText.docx"); return; }
     }
 

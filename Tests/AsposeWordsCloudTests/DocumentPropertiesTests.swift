@@ -52,10 +52,10 @@ class DocumentPropertiesTests: BaseTestContext {
 
       let request = GetDocumentPropertiesRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getDocumentProperties(request: request);
-      if (!(actual.getDocumentProperties() != nil)) { XCTFail("actual.getDocumentProperties() != nil"); return; }
-      if (!(actual.getDocumentProperties()!.getList() != nil)) { XCTFail("actual.getDocumentProperties()!.getList() != nil"); return; }
+      if (!((actual.getDocumentProperties() as Any?) != nil)) { XCTFail("actual.getDocumentProperties() != nil"); return; }
+      if (!((actual.getDocumentProperties()!.getList() as Any?) != nil)) { XCTFail("actual.getDocumentProperties()!.getList() != nil"); return; }
       if (!(actual.getDocumentProperties()!.getList()?.count == 27)) { XCTFail("actual.getDocumentProperties()!.getList()?.count == 27"); return; }
-      if (!(actual.getDocumentProperties()!.getList()![0] != nil)) { XCTFail("actual.getDocumentProperties()!.getList()![0] != nil"); return; }
+      if (!((actual.getDocumentProperties()!.getList()![0] as Any?) != nil)) { XCTFail("actual.getDocumentProperties()!.getList()![0] != nil"); return; }
       if (!(actual.getDocumentProperties()!.getList()![0].getName() == "Author")) { XCTFail("actual.getDocumentProperties()!.getList()![0].getName() == " + "Author"); return; }
       if (!(actual.getDocumentProperties()!.getList()![0].getValue() == "")) { XCTFail("actual.getDocumentProperties()!.getList()![0].getValue() == " + ""); return; }
     }
@@ -75,7 +75,7 @@ class DocumentPropertiesTests: BaseTestContext {
 
       let request = GetDocumentPropertyRequest(name: remoteFileName, propertyName: "Author", folder: remoteDataFolder);
        let actual = try super.getApi().getDocumentProperty(request: request);
-      if (!(actual.getDocumentProperty() != nil)) { XCTFail("actual.getDocumentProperty() != nil"); return; }
+      if (!((actual.getDocumentProperty() as Any?) != nil)) { XCTFail("actual.getDocumentProperty() != nil"); return; }
       if (!(actual.getDocumentProperty()!.getName() == "Author")) { XCTFail("actual.getDocumentProperty()!.getName() == " + "Author"); return; }
       if (!(actual.getDocumentProperty()!.getValue() == "")) { XCTFail("actual.getDocumentProperty()!.getValue() == " + ""); return; }
     }
@@ -114,7 +114,7 @@ class DocumentPropertiesTests: BaseTestContext {
         .setValue(value: "Imran Anwar");
       let request = CreateOrUpdateDocumentPropertyRequest(name: remoteFileName, propertyName: "AsposeAuthor", property: requestProperty, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().createOrUpdateDocumentProperty(request: request);
-      if (!(actual.getDocumentProperty() != nil)) { XCTFail("actual.getDocumentProperty() != nil"); return; }
+      if (!((actual.getDocumentProperty() as Any?) != nil)) { XCTFail("actual.getDocumentProperty() != nil"); return; }
       if (!(actual.getDocumentProperty()!.getName() == "AsposeAuthor")) { XCTFail("actual.getDocumentProperty()!.getName() == " + "AsposeAuthor"); return; }
       if (!(actual.getDocumentProperty()!.getValue() == "Imran Anwar")) { XCTFail("actual.getDocumentProperty()!.getValue() == " + "Imran Anwar"); return; }
     }

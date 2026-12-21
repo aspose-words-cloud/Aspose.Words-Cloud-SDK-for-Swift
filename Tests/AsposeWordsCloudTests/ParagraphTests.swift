@@ -95,7 +95,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphRequest(name: remoteFileName, index: 0, nodePath: "sections/0", folder: remoteDataFolder);
        let actual = try super.getApi().getParagraph(request: request);
-      if (!(actual.getParagraph() != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
+      if (!((actual.getParagraph() as Any?) != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
       if (!(actual.getParagraph()!.getNodeId() == "0.0.0")) { XCTFail("actual.getParagraph()!.getNodeId() == " + "0.0.0"); return; }
     }
 
@@ -114,7 +114,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getParagraph(request: request);
-      if (!(actual.getParagraph() != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
+      if (!((actual.getParagraph() as Any?) != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
       if (!(actual.getParagraph()!.getNodeId() == "0.0.0")) { XCTFail("actual.getParagraph()!.getNodeId() == " + "0.0.0"); return; }
     }
 
@@ -126,8 +126,8 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphsRequest(name: remoteFileName, nodePath: "sections/0", folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphs(request: request);
-      if (!(actual.getParagraphs() != nil)) { XCTFail("actual.getParagraphs() != nil"); return; }
-      if (!(actual.getParagraphs()!.getParagraphLinkList() != nil)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList() != nil"); return; }
+      if (!((actual.getParagraphs() as Any?) != nil)) { XCTFail("actual.getParagraphs() != nil"); return; }
+      if (!((actual.getParagraphs()!.getParagraphLinkList() as Any?) != nil)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList() != nil"); return; }
       if (!(actual.getParagraphs()!.getParagraphLinkList()?.count == 15)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList()?.count == 15"); return; }
       if (!(actual.getParagraphs()!.getParagraphLinkList()![0].getText() == "Page 1 of 3")) { XCTFail("actual.getParagraphs()!.getParagraphLinkList()![0].getText() == " + "Page 1 of 3"); return; }
     }
@@ -147,8 +147,8 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphsRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphs(request: request);
-      if (!(actual.getParagraphs() != nil)) { XCTFail("actual.getParagraphs() != nil"); return; }
-      if (!(actual.getParagraphs()!.getParagraphLinkList() != nil)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList() != nil"); return; }
+      if (!((actual.getParagraphs() as Any?) != nil)) { XCTFail("actual.getParagraphs() != nil"); return; }
+      if (!((actual.getParagraphs()!.getParagraphLinkList() as Any?) != nil)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList() != nil"); return; }
       if (!(actual.getParagraphs()!.getParagraphLinkList()?.count == 15)) { XCTFail("actual.getParagraphs()!.getParagraphLinkList()?.count == 15"); return; }
       if (!(actual.getParagraphs()!.getParagraphLinkList()![0].getText() == "Page 1 of 3")) { XCTFail("actual.getParagraphs()!.getParagraphLinkList()![0].getText() == " + "Page 1 of 3"); return; }
     }
@@ -161,7 +161,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetRunRequest(name: remoteFileName, paragraphPath: "paragraphs/0", index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getRun(request: request);
-      if (!(actual.getRun() != nil)) { XCTFail("actual.getRun() != nil"); return; }
+      if (!((actual.getRun() as Any?) != nil)) { XCTFail("actual.getRun() != nil"); return; }
       if (!(actual.getRun()!.getText() == "Page ")) { XCTFail("actual.getRun()!.getText() == " + "Page "); return; }
     }
 
@@ -180,7 +180,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetRunFontRequest(name: remoteFileName, paragraphPath: "paragraphs/0", index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getRunFont(request: request);
-      if (!(actual.getFont() != nil)) { XCTFail("actual.getFont() != nil"); return; }
+      if (!((actual.getFont() as Any?) != nil)) { XCTFail("actual.getFont() != nil"); return; }
       if (!(actual.getFont()!.getName() == "Times New Roman")) { XCTFail("actual.getFont()!.getName() == " + "Times New Roman"); return; }
     }
 
@@ -199,8 +199,8 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetRunsRequest(name: remoteFileName, paragraphPath: "sections/0/paragraphs/0", folder: remoteDataFolder);
        let actual = try super.getApi().getRuns(request: request);
-      if (!(actual.getRuns() != nil)) { XCTFail("actual.getRuns() != nil"); return; }
-      if (!(actual.getRuns()!.getList() != nil)) { XCTFail("actual.getRuns()!.getList() != nil"); return; }
+      if (!((actual.getRuns() as Any?) != nil)) { XCTFail("actual.getRuns() != nil"); return; }
+      if (!((actual.getRuns()!.getList() as Any?) != nil)) { XCTFail("actual.getRuns()!.getList() != nil"); return; }
       if (!(actual.getRuns()!.getList()?.count == 6)) { XCTFail("actual.getRuns()!.getList()?.count == 6"); return; }
       if (!(actual.getRuns()!.getList()![0].getText() == "Page ")) { XCTFail("actual.getRuns()!.getList()![0].getText() == " + "Page "); return; }
     }
@@ -222,7 +222,7 @@ class ParagraphTests: BaseTestContext {
         .setBold(bold: true);
       let request = UpdateRunFontRequest(name: remoteFileName, paragraphPath: "paragraphs/0", index: 0, fontDto: requestFontDto, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().updateRunFont(request: request);
-      if (!(actual.getFont() != nil)) { XCTFail("actual.getFont() != nil"); return; }
+      if (!((actual.getFont() as Any?) != nil)) { XCTFail("actual.getFont() != nil"); return; }
       if (!(actual.getFont()!.getBold() == true)) { XCTFail("actual.getFont()!.getBold() == true"); return; }
     }
 
@@ -245,7 +245,7 @@ class ParagraphTests: BaseTestContext {
         .setText(text: "This is a new paragraph for your document");
       let request = InsertParagraphRequest(name: remoteFileName, paragraph: requestParagraph, nodePath: "sections/0", folder: remoteDataFolder);
        let actual = try super.getApi().insertParagraph(request: request);
-      if (!(actual.getParagraph() != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
+      if (!((actual.getParagraph() as Any?) != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
       if (!(actual.getParagraph()!.getNodeId() == "0.3.8")) { XCTFail("actual.getParagraph()!.getNodeId() == " + "0.3.8"); return; }
     }
 
@@ -268,7 +268,7 @@ class ParagraphTests: BaseTestContext {
         .setText(text: "This is a new paragraph for your document");
       let request = InsertParagraphRequest(name: remoteFileName, paragraph: requestParagraph, folder: remoteDataFolder);
        let actual = try super.getApi().insertParagraph(request: request);
-      if (!(actual.getParagraph() != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
+      if (!((actual.getParagraph() as Any?) != nil)) { XCTFail("actual.getParagraph() != nil"); return; }
       if (!(actual.getParagraph()!.getNodeId() == "0.3.8")) { XCTFail("actual.getParagraph()!.getNodeId() == " + "0.3.8"); return; }
     }
 
@@ -307,7 +307,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphFormatRequest(name: remoteFileName, index: 0, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphFormat(request: request);
-      if (!(actual.getParagraphFormat() != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
+      if (!((actual.getParagraphFormat() as Any?) != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
       if (!(actual.getParagraphFormat()!.getStyleName() == "Normal")) { XCTFail("actual.getParagraphFormat()!.getStyleName() == " + "Normal"); return; }
     }
 
@@ -326,7 +326,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphFormatRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphFormat(request: request);
-      if (!(actual.getParagraphFormat() != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
+      if (!((actual.getParagraphFormat() as Any?) != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
       if (!(actual.getParagraphFormat()!.getStyleName() == "Normal")) { XCTFail("actual.getParagraphFormat()!.getStyleName() == " + "Normal"); return; }
     }
 
@@ -338,9 +338,9 @@ class ParagraphTests: BaseTestContext {
 
       let requestParagraphFormatDto = ParagraphFormatUpdate()
         .setAlignment(alignment: ParagraphFormatUpdate.Alignment._right);
-      let request = UpdateParagraphFormatRequest(name: remoteFileName, index: 0, paragraphFormatDto: requestParagraphFormatDto as! ParagraphFormatUpdate, nodePath: "", folder: remoteDataFolder);
+      let request = UpdateParagraphFormatRequest(name: remoteFileName, index: 0, paragraphFormatDto: (requestParagraphFormatDto as! ParagraphFormatUpdate), nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().updateParagraphFormat(request: request);
-      if (!(actual.getParagraphFormat() != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
+      if (!((actual.getParagraphFormat() as Any?) != nil)) { XCTFail("actual.getParagraphFormat() != nil"); return; }
 
     }
 
@@ -349,7 +349,7 @@ class ParagraphTests: BaseTestContext {
       let requestDocument = InputStream(url: self.getLocalTestDataFolder().appendingPathComponent(localFile, isDirectory: false))!;
       let requestParagraphFormatDto = ParagraphFormatUpdate()
         .setAlignment(alignment: ParagraphFormatUpdate.Alignment._right);
-      let request = UpdateParagraphFormatOnlineRequest(document: requestDocument, paragraphFormatDto: requestParagraphFormatDto as! ParagraphFormatUpdate, index: 0, nodePath: "");
+      let request = UpdateParagraphFormatOnlineRequest(document: requestDocument, paragraphFormatDto: (requestParagraphFormatDto as! ParagraphFormatUpdate), index: 0, nodePath: "");
        _ = try super.getApi().updateParagraphFormatOnline(request: request);
     }
 
@@ -388,7 +388,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphListFormatRequest(name: remoteFileName, index: 0, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphListFormat(request: request);
-      if (!(actual.getListFormat() != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
+      if (!((actual.getListFormat() as Any?) != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
       if (!(actual.getListFormat()!.getListId() == 1)) { XCTFail("actual.getListFormat()!.getListId() == 1"); return; }
     }
 
@@ -407,7 +407,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphListFormatRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphListFormat(request: request);
-      if (!(actual.getListFormat() != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
+      if (!((actual.getListFormat() as Any?) != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
       if (!(actual.getListFormat()!.getListId() == 1)) { XCTFail("actual.getListFormat()!.getListId() == 1"); return; }
     }
 
@@ -421,7 +421,7 @@ class ParagraphTests: BaseTestContext {
         .setListId(listId: 2);
       let request = UpdateParagraphListFormatRequest(name: remoteFileName, index: 0, listFormatDto: requestListFormatDto, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().updateParagraphListFormat(request: request);
-      if (!(actual.getListFormat() != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
+      if (!((actual.getListFormat() as Any?) != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
       if (!(actual.getListFormat()!.getListId() == 2)) { XCTFail("actual.getListFormat()!.getListId() == 2"); return; }
     }
 
@@ -444,7 +444,7 @@ class ParagraphTests: BaseTestContext {
         .setListId(listId: 2);
       let request = UpdateParagraphListFormatRequest(name: remoteFileName, index: 0, listFormatDto: requestListFormatDto, folder: remoteDataFolder);
        let actual = try super.getApi().updateParagraphListFormat(request: request);
-      if (!(actual.getListFormat() != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
+      if (!((actual.getListFormat() as Any?) != nil)) { XCTFail("actual.getListFormat() != nil"); return; }
       if (!(actual.getListFormat()!.getListId() == 2)) { XCTFail("actual.getListFormat()!.getListId() == 2"); return; }
     }
 
@@ -483,7 +483,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphTabStopsRequest(name: remoteFileName, index: 0, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphTabStops(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 2)) { XCTFail("actual.getTabStops()?.count == 2"); return; }
       if (!(actual.getTabStops()![0].getPosition() == 72.0)) { XCTFail("actual.getTabStops()![0].getPosition() == 72.0"); return; }
     }
@@ -503,7 +503,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = GetParagraphTabStopsRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getParagraphTabStops(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 2)) { XCTFail("actual.getTabStops()?.count == 2"); return; }
       if (!(actual.getTabStops()![0].getPosition() == 72.0)) { XCTFail("actual.getTabStops()![0].getPosition() == 72.0"); return; }
     }
@@ -518,9 +518,9 @@ class ParagraphTests: BaseTestContext {
         .setAlignment(alignment: TabStopInsert.Alignment._left)
         .setLeader(leader: TabStopInsert.Leader._none)
         .setPosition(position: 100.0);
-      let request = InsertOrUpdateParagraphTabStopRequest(name: remoteFileName, index: 0, tabStopInsertDto: requestTabStopInsertDto as! TabStopInsert, nodePath: "", folder: remoteDataFolder);
+      let request = InsertOrUpdateParagraphTabStopRequest(name: remoteFileName, index: 0, tabStopInsertDto: (requestTabStopInsertDto as! TabStopInsert), nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().insertOrUpdateParagraphTabStop(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 3)) { XCTFail("actual.getTabStops()?.count == 3"); return; }
       if (!(actual.getTabStops()![1].getPosition() == 100.0)) { XCTFail("actual.getTabStops()![1].getPosition() == 100.0"); return; }
 
@@ -534,7 +534,7 @@ class ParagraphTests: BaseTestContext {
         .setAlignment(alignment: TabStopInsert.Alignment._left)
         .setLeader(leader: TabStopInsert.Leader._none)
         .setPosition(position: 72);
-      let request = InsertOrUpdateParagraphTabStopOnlineRequest(document: requestDocument, tabStopInsertDto: requestTabStopInsertDto as! TabStopInsert, index: 0, nodePath: "");
+      let request = InsertOrUpdateParagraphTabStopOnlineRequest(document: requestDocument, tabStopInsertDto: (requestTabStopInsertDto as! TabStopInsert), index: 0, nodePath: "");
        _ = try super.getApi().insertOrUpdateParagraphTabStopOnline(request: request);
     }
 
@@ -548,9 +548,9 @@ class ParagraphTests: BaseTestContext {
         .setAlignment(alignment: TabStopInsert.Alignment._left)
         .setLeader(leader: TabStopInsert.Leader._none)
         .setPosition(position: 100.0);
-      let request = InsertOrUpdateParagraphTabStopRequest(name: remoteFileName, index: 0, tabStopInsertDto: requestTabStopInsertDto as! TabStopInsert, folder: remoteDataFolder);
+      let request = InsertOrUpdateParagraphTabStopRequest(name: remoteFileName, index: 0, tabStopInsertDto: (requestTabStopInsertDto as! TabStopInsert), folder: remoteDataFolder);
        let actual = try super.getApi().insertOrUpdateParagraphTabStop(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 3)) { XCTFail("actual.getTabStops()?.count == 3"); return; }
       if (!(actual.getTabStops()![1].getPosition() == 100.0)) { XCTFail("actual.getTabStops()![1].getPosition() == 100.0"); return; }
 
@@ -565,7 +565,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = DeleteAllParagraphTabStopsRequest(name: remoteFileName, index: 0, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().deleteAllParagraphTabStops(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 0)) { XCTFail("actual.getTabStops()?.count == 0"); return; }
     }
 
@@ -584,7 +584,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = DeleteAllParagraphTabStopsRequest(name: remoteFileName, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().deleteAllParagraphTabStops(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 0)) { XCTFail("actual.getTabStops()?.count == 0"); return; }
     }
 
@@ -596,7 +596,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = DeleteParagraphTabStopRequest(name: remoteFileName, position: 72.0, index: 0, nodePath: "", folder: remoteDataFolder);
        let actual = try super.getApi().deleteParagraphTabStop(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 1)) { XCTFail("actual.getTabStops()?.count == 1"); return; }
     }
 
@@ -615,7 +615,7 @@ class ParagraphTests: BaseTestContext {
 
       let request = DeleteParagraphTabStopRequest(name: remoteFileName, position: 72.0, index: 0, folder: remoteDataFolder);
        let actual = try super.getApi().deleteParagraphTabStop(request: request);
-      if (!(actual.getTabStops() != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
+      if (!((actual.getTabStops() as Any?) != nil)) { XCTFail("actual.getTabStops() != nil"); return; }
       if (!(actual.getTabStops()?.count == 1)) { XCTFail("actual.getTabStops()?.count == 1"); return; }
     }
 }

@@ -48,7 +48,7 @@ class HyperlinkTests: BaseTestContext {
 
       let request = GetDocumentHyperlinkByIndexRequest(name: remoteFileName, hyperlinkIndex: 0, folder: remoteDataFolder);
        let actual = try super.getApi().getDocumentHyperlinkByIndex(request: request);
-      if (!(actual.getHyperlink() != nil)) { XCTFail("actual.getHyperlink() != nil"); return; }
+      if (!((actual.getHyperlink() as Any?) != nil)) { XCTFail("actual.getHyperlink() != nil"); return; }
       if (!(actual.getHyperlink()!.getDisplayText() == "Aspose")) { XCTFail("actual.getHyperlink()!.getDisplayText() == " + "Aspose"); return; }
     }
 
@@ -67,8 +67,8 @@ class HyperlinkTests: BaseTestContext {
 
       let request = GetDocumentHyperlinksRequest(name: remoteFileName, folder: remoteDataFolder);
        let actual = try super.getApi().getDocumentHyperlinks(request: request);
-      if (!(actual.getHyperlinks() != nil)) { XCTFail("actual.getHyperlinks() != nil"); return; }
-      if (!(actual.getHyperlinks()!.getHyperlinkList() != nil)) { XCTFail("actual.getHyperlinks()!.getHyperlinkList() != nil"); return; }
+      if (!((actual.getHyperlinks() as Any?) != nil)) { XCTFail("actual.getHyperlinks() != nil"); return; }
+      if (!((actual.getHyperlinks()!.getHyperlinkList() as Any?) != nil)) { XCTFail("actual.getHyperlinks()!.getHyperlinkList() != nil"); return; }
       if (!(actual.getHyperlinks()!.getHyperlinkList()?.count == 2)) { XCTFail("actual.getHyperlinks()!.getHyperlinkList()?.count == 2"); return; }
       if (!(actual.getHyperlinks()!.getHyperlinkList()![0].getDisplayText() == "Aspose")) { XCTFail("actual.getHyperlinks()!.getHyperlinkList()![0].getDisplayText() == " + "Aspose"); return; }
     }

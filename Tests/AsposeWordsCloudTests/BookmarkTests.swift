@@ -158,8 +158,8 @@ class BookmarkTests: BaseTestContext {
       let requestBookmark = BookmarkInsert()
         .setName(name: "new_bookmark")
         .setText(text: "Some text")
-        .setStartRange(startRange: requestBookmarkStartRange as! PositionInsideNode)
-        .setEndRange(endRange: requestBookmarkEndRange as! PositionInsideNode);
+        .setStartRange(startRange: (requestBookmarkStartRange as! PositionInsideNode))
+        .setEndRange(endRange: (requestBookmarkEndRange as! PositionInsideNode));
       let request = InsertBookmarkRequest(name: remoteFileName, bookmark: requestBookmark, folder: remoteDataFolder);
        _ = try super.getApi().insertBookmark(request: request);
     }
@@ -176,8 +176,8 @@ class BookmarkTests: BaseTestContext {
       let requestBookmark = BookmarkInsert()
         .setName(name: "new_bookmark")
         .setText(text: "Some text")
-        .setStartRange(startRange: requestBookmarkStartRange as! PositionInsideNode)
-        .setEndRange(endRange: requestBookmarkEndRange as! PositionInsideNode);
+        .setStartRange(startRange: (requestBookmarkStartRange as! PositionInsideNode))
+        .setEndRange(endRange: (requestBookmarkEndRange as! PositionInsideNode));
       let request = InsertBookmarkOnlineRequest(document: requestDocument, bookmark: requestBookmark);
        _ = try super.getApi().insertBookmarkOnline(request: request);
     }

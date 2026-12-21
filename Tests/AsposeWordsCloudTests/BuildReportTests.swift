@@ -68,7 +68,7 @@ class BuildReportTests: BaseTestContext {
         .setReportBuildOptions(reportBuildOptions: requestReportEngineSettingsReportBuildOptions);
       let request = BuildReportRequest(name: remoteFileName, data: localDataFile, reportEngineSettings: requestReportEngineSettings, folder: remoteDataFolder);
        let actual = try super.getApi().buildReport(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestBuildReport.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestBuildReport.docx"); return; }
     }
 }

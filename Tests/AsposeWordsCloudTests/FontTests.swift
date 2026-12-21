@@ -45,6 +45,6 @@ class FontTests: BaseTestContext {
     func testGetAvailableFonts() throws {
       let request = GetAvailableFontsRequest();
        let actual = try super.getApi().getAvailableFonts(request: request);
-      if (!(actual.getSystemFonts() != nil)) { XCTFail("actual.getSystemFonts() != nil"); return; }
+      if (!((actual.getSystemFonts() as Any?) != nil)) { XCTFail("actual.getSystemFonts() != nil"); return; }
     }
 }

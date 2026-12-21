@@ -51,13 +51,13 @@ class AppendDocumentTests: BaseTestContext {
         .setImportFormatMode(importFormatMode: DocumentEntry.ImportFormatMode.keepSourceFormatting)
         .setFileReference(fileReference: requestDocumentListDocumentEntries0FileReference);
       let requestDocumentListDocumentEntries = [
-        requestDocumentListDocumentEntries0 as! DocumentEntry
+        (requestDocumentListDocumentEntries0 as! DocumentEntry)
       ];
       let requestDocumentList = DocumentEntryList()
         .setDocumentEntries(documentEntries: requestDocumentListDocumentEntries);
       let request = AppendDocumentRequest(name: remoteFileName, documentList: requestDocumentList, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().appendDocument(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestAppendDocument.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestAppendDocument.docx"); return; }
     }
 
@@ -72,14 +72,14 @@ class AppendDocumentTests: BaseTestContext {
         .setImportFormatMode(importFormatMode: DocumentEntry.ImportFormatMode.keepSourceFormatting)
         .setFileReference(fileReference: requestDocumentListDocumentEntries0FileReference);
       let requestDocumentListDocumentEntries = [
-        requestDocumentListDocumentEntries0 as! DocumentEntry
+        (requestDocumentListDocumentEntries0 as! DocumentEntry)
       ];
       let requestDocumentList = DocumentEntryList()
         .setDocumentEntries(documentEntries: requestDocumentListDocumentEntries);
       let request = AppendDocumentJobRequest(name: remoteFileName, documentList: requestDocumentList, folder: remoteDataFolder, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
       let jobHandler = try super.getApi().appendDocumentJob(request: request);
       let actual = try jobHandler.waitResult(updateInterval: 3.0);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestAppendDocument.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestAppendDocument.docx"); return; }
     }
 
@@ -92,7 +92,7 @@ class AppendDocumentTests: BaseTestContext {
         .setImportFormatMode(importFormatMode: DocumentEntry.ImportFormatMode.keepSourceFormatting)
         .setFileReference(fileReference: requestDocumentListDocumentEntries0FileReference);
       let requestDocumentListDocumentEntries = [
-        requestDocumentListDocumentEntries0 as! DocumentEntry
+        (requestDocumentListDocumentEntries0 as! DocumentEntry)
       ];
       let requestDocumentList = DocumentEntryList()
         .setDocumentEntries(documentEntries: requestDocumentListDocumentEntries);
@@ -109,7 +109,7 @@ class AppendDocumentTests: BaseTestContext {
         .setImportFormatMode(importFormatMode: DocumentEntry.ImportFormatMode.keepSourceFormatting)
         .setFileReference(fileReference: requestDocumentListDocumentEntries0FileReference);
       let requestDocumentListDocumentEntries = [
-        requestDocumentListDocumentEntries0 as! DocumentEntry
+        (requestDocumentListDocumentEntries0 as! DocumentEntry)
       ];
       let requestDocumentList = DocumentEntryList()
         .setDocumentEntries(documentEntries: requestDocumentListDocumentEntries);

@@ -73,7 +73,7 @@ class ExecuteMailMergeTests: BaseTestContext {
 
       let request = ExecuteMailMergeRequest(name: remoteFileName, data: localDataFile, folder: remoteDataFolder, withRegions: true, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
        let actual = try super.getApi().executeMailMerge(request: request);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestExecuteMailMerge.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestExecuteMailMerge.docx"); return; }
     }
 
@@ -88,7 +88,7 @@ class ExecuteMailMergeTests: BaseTestContext {
       let request = ExecuteMailMergeJobRequest(name: remoteFileName, data: localDataFile, folder: remoteDataFolder, withRegions: true, destFileName: BaseTestContext.getRemoteTestOut() + "/" + remoteFileName);
       let jobHandler = try super.getApi().executeMailMergeJob(request: request);
       let actual = try jobHandler.waitResult(updateInterval: 3.0);
-      if (!(actual.getDocument() != nil)) { XCTFail("actual.getDocument() != nil"); return; }
+      if (!((actual.getDocument() as Any?) != nil)) { XCTFail("actual.getDocument() != nil"); return; }
       if (!(actual.getDocument()!.getFileName() == "TestExecuteMailMerge.docx")) { XCTFail("actual.getDocument()!.getFileName() == " + "TestExecuteMailMerge.docx"); return; }
     }
 }
