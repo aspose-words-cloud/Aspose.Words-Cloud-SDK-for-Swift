@@ -67,8 +67,6 @@ This repository contains Aspose.Words Cloud SDK for Swift source code. This SDK 
 - Added 'ExportFloatingShapesAsInlineTag' property for PdfSaveOptionsData class.
 
 
-## Enhancements in Version 25.8
-
 
 
 ## Enhancements in Version 25.6
@@ -488,8 +486,7 @@ let response = try wordsApi.createDocument(request: request);
 Please put your credentials into "Settings/servercreds.json" for run tests.
 
 ## Dependencies
-- Swift 4.2+
-- referenced packages (see [here](Package.swift) for more details)
+- Swift 5.0+
 
 ## Licensing
 

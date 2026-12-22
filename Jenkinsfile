@@ -37,20 +37,19 @@ node('sdk-linux') {
             }
             
             if (packageTesting) {
-                docker.image('swift:5.0').inside{
+                docker.image('swift:6.4').inside{
                     stage('build'){
                         sh "rm -rf ./Sources/AsposeWordsCloud"
                         sh "mkdir ./Sources/AsposeWordsCloudHealthProdCheck"
                         sh "cp ./Scripts/AsposeWordsCloudHealthProdCheck.swift ./Sources/AsposeWordsCloudHealthProdCheck/AsposeWordsCloudHealthProdCheck.swift"
                         sh "cp ./PackageHealthProdCheck.swift ./Package.swift"
                         sh "mv ./Tests/AsposeWordsCloudTests ./Tests/AsposeWordsCloudHealthProdCheckTests"
-                        sh "cp ./Scripts/AsposeWordsCloudHealthProdCheckLinuxMain.swift ./Tests/LinuxMain.swift"
                         sh "swift build"
                     }
                 
                     stage('tests'){
                         try{
-                            sh "swift test --enable-code-coverage"
+                            sh "swift test --parallel --num-workers 1 --xunit-output tests.xml"
                         } finally{
                             junit 'tests.xml'
                         }
@@ -66,7 +65,7 @@ node('sdk-linux') {
                 }
             }
             else if (needToBuild) {
-                docker.image('swift:5.0').inside{
+                docker.image('swift:6.4').inside{
                     stage('build'){
                         sh "cp ./PackageInternalTesting.swift ./Package.swift"
                         sh "swift build"

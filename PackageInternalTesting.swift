@@ -9,9 +9,7 @@ let package = Package(
             name: "AsposeWordsCloud",
             targets: ["AsposeWordsCloud"]),
     ],
-    dependencies: [
-        .package(url: "https://github.com/allegro/swift-junit.git", from: "1.0.0")
-    ],
+    dependencies: [],
     targets: [
         .target(
             name: "AsposeWordsCloud",
@@ -20,7 +18,6 @@ let package = Package(
             name: "AsposeWordsCloudTests",
             dependencies: [
                 "AsposeWordsCloud",
-                .product(name: "SwiftTestReporter", package: "swift-junit"),
             ]
         ),
     ]
