@@ -36,8 +36,10 @@ node('sdk-linux') {
                 }
             }
             
+            // HOME must point somewhere writable: a uid absent from the image's /etc/passwd resolves
+            // HOME to "/", and Swift 6 fails when it cannot write its module cache there.
             if (packageTesting) {
-                docker.image('swift:6.4').inside{
+                docker.image('swift:6.4').inside('-e HOME=/tmp') {
                     stage('build'){
                         sh "rm -rf ./Sources/AsposeWordsCloud"
                         sh "mkdir ./Sources/AsposeWordsCloudHealthProdCheck"
@@ -65,7 +67,7 @@ node('sdk-linux') {
                 }
             }
             else if (needToBuild) {
-                docker.image('swift:6.4').inside{
+                docker.image('swift:6.4').inside('-e HOME=/tmp') {
                     stage('build'){
                         sh "cp ./PackageInternalTesting.swift ./Package.swift"
                         sh "swift build"
